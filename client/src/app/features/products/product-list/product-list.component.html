@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">Product Management</h2>
+  @if (auth.isLoggedIn()) {
+    <a class="btn btn-primary" routerLink="/products/new">+ Tambah Produk</a>
+  } @else {
+    <a class="btn btn-outline-secondary" routerLink="/login">Login untuk mengelola produk</a>
+  }
+</div>
+
+@if (notice()) {
+  <div class="alert alert-success" role="status">{{ notice() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger" role="alert">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border" role="status"></div>
+    <div class="mt-2">Memuat data...</div>
+  </div>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama</th>
+          <th class="text-end">Harga</th>
+          <th class="text-end">Stok</th>
+          <th>Status</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products(); track p.id) {
+          <tr>
+            <td>{{ p.code }}</td>
+            <td>{{ p.name }}</td>
+            <td class="text-end">{{ formatPrice(p.price) }}</td>
+            <td class="text-end">{{ p.stock }}</td>
+            <td>
+              @if (p.isActive) {
+                <span class="badge text-bg-success">Aktif</span>
+              } @else {
+                <span class="badge text-bg-secondary">Nonaktif</span>
+              }
+            </td>
+            <td class="text-end">
+              @if (auth.isLoggedIn()) {
+                <a class="btn btn-sm btn-warning me-1" [routerLink]="['/products', p.id, 'edit']">Edit</a>
+              }
+              @if (auth.isAdmin()) {
+                <button class="btn btn-sm btn-danger" type="button" (click)="remove(p)">Hapus</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data produk.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

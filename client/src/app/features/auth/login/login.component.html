@@ -1,0 +1,35 @@
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3">Login</h2>
+
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        }
+
+        <form #f="ngForm" (ngSubmit)="f.valid && submit()" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input id="username" name="username" class="form-control" [(ngModel)]="username"
+                   required autocomplete="username" #u="ngModel"
+                   [class.is-invalid]="u.invalid && f.submitted" />
+            <div class="invalid-feedback">Username wajib diisi.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input id="password" name="password" type="password" class="form-control"
+                   [(ngModel)]="password" required autocomplete="current-password" #p="ngModel"
+                   [class.is-invalid]="p.invalid && f.submitted" />
+            <div class="invalid-feedback">Password wajib diisi.</div>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit" [disabled]="loading()">
+            @if (loading()) { Memproses... } @else { Masuk }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
