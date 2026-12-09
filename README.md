@@ -217,26 +217,28 @@ Error `500` hanya mengembalikan pesan umum dan `traceId`; detail exception dicat
 | Tambah produk | `201`, produk muncul di daftar | Lulus |
 | Tambah produk dengan input tidak valid | Ditolak validasi form (tanpa request) | Lulus |
 | Tambah produk dengan Code duplikat | `409`, pesan error di UI | Lulus |
-| Ubah produk | `204`, perubahan terlihat | Lulus (lihat catatan) |
-| Hapus produk sebagai Admin | `204`, produk hilang | Lulus (lihat catatan) |
+| Ubah produk | `204`, perubahan terlihat | Lulus |
+| Hapus produk sebagai Admin | `204`, produk hilang | Lulus |
 | Hapus produk sebagai User | Tombol Hapus tidak tampil; API membalas `403` | Lulus |
 | Akses halaman terproteksi tanpa login | Dialihkan ke halaman login | Lulus |
 | `POST` tanpa token | `401` | Lulus |
 | CORS preflight dari `localhost:4200` | `204` dengan `Access-Control-Allow-Origin` | Lulus |
 | Build backend dan frontend | Berhasil | Lulus |
 
-> Catatan: bukti untuk skenario ubah dan hapus melengkapi folder `docs/screenshots/` setelah screenshot `T5_08` dan `T5_09` ditambahkan.
 
 Bukti pengujian (screenshot) ada di [`docs/screenshots/`](docs/screenshots/):
 
 | Berkas | Isi |
 |---|---|
+| `T5_01_auth_curl_test.png` | Uji auth lewat curl (200, 401, 201, 403, 204, CORS) |
 | `T5_02_ui_list_publik.png` | Daftar produk dari API (status 200) |
 | `T5_03_ui_login_gagal.png` | Login gagal (401) |
 | `T5_04_ui_login_admin.png` | Login berhasil sebagai Admin |
 | `T5_05_ui_create.png` | Tambah produk (201) |
 | `T5_06_ui_validasi.png` | Validasi form |
 | `T5_07_ui_duplikat_409.png` | Code duplikat (409) |
+| `T5_08_ui_update.png` | Ubah produk (204) |
+| `T5_09_ui_delete.png` | Hapus produk sebagai Admin (204) |
 | `T5_10_ui_role_user.png` | Role User tanpa tombol Hapus |
 | `T5_11_ui_guard_redirect.png` | Route guard mengalihkan ke login |
 | `T5_12_db_setelah_crud.png` | Data di database setelah CRUD |
