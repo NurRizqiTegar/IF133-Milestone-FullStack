@@ -13,14 +13,14 @@ Dibuat untuk **Tugas 5 - Presentasi Milestone Integrasi Full-Stack**, mata kulia
 
 | | |
 |---|---|
-| **Kelompok** | [isi nomor/nama kelompok] |
-| **Kelas** | [isi kelas] |
+| **Kelompok** | Kelompok 7 |
+| **Kelas** | Reguler |
 | **Dosen Pengampu** | Taufik Iqbal Ramdhani, S.Kom., M.Sc. |
 
 | Anggota | NIM | Tanggung jawab | Bukti commit/PR | Bagian demo |
 |---|---|---|---|---|
 | Nur Rizqi Tegar Wibawa | 1003240021 | [isi] | [isi] | [isi] |
-| [nama anggota 2] | [NIM] | [isi] | [isi] | [isi] |
+| Hammam Abdul Muqsith | 1003240042 | [isi] | [isi] | [isi] |
 | [nama anggota 3] | [NIM] | [isi] | [isi] | [isi] |
 
 ## 1. Project Overview
@@ -47,10 +47,10 @@ Dibuat untuk **Tugas 5 - Presentasi Milestone Integrasi Full-Stack**, mata kulia
 
 ```mermaid
 flowchart LR
-    U[Pengguna di Browser] --> A[Angular Client<br/>localhost:4200]
-    A -->|HttpClient + header Bearer JWT| B[ASP.NET Core Web API<br/>localhost:5274]
+    U[Browser] --> A[Angular Client - port 4200]
+    A -->|HTTP JSON dan Bearer JWT| B[ASP.NET Core Web API - port 5274]
     B --> E[Entity Framework Core]
-    E --> D[(SQLite<br/>inventory.db)]
+    E --> D[(SQLite inventory.db)]
 ```
 
 **Alur request (contoh: menambah produk):**
@@ -94,19 +94,19 @@ flowchart LR
 
 ```mermaid
 erDiagram
-    Products {
+    PRODUCTS {
         int Id PK
-        string Code UK "maks 20 karakter"
-        string Name "maks 100 karakter"
-        decimal Price "presisi 18,2"
+        string Code UK
+        string Name
+        decimal Price
         int Stock
         bool IsActive
     }
-    Users {
+    USERS {
         int Id PK
-        string Username UK "maks 50 karakter"
+        string Username UK
         string PasswordHash
-        string Role "Admin atau User"
+        string Role
     }
 ```
 
