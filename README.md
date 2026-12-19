@@ -19,9 +19,9 @@ Dibuat untuk **Tugas 5 - Presentasi Milestone Integrasi Full-Stack**, mata kulia
 
 | Anggota | NIM | Tanggung jawab | Bukti commit/PR | Bagian demo |
 |---|---|---|---|---|
-| Nur Rizqi Tegar Wibawa | 1003240021 | [isi] | [isi] | [isi] |
-| Hammam Abdul Muqsith | 1003240042 | [isi] | [isi] | [isi] |
-| [nama anggota 3] | [NIM] | [isi] | [isi] | [isi] |
+| Nur Rizqi Tegar Wibawa | 1003240021 | Backend (API, EF Core, JWT, CORS), frontend Angular, dokumentasi, dan repository | Seluruh commit pada repository ini (`api/`, `client/`, `docs/`) | Arsitektur, data model, API contract, frontend, authentication, dan live demo |
+| Hammam Abdul Muqsith | 1003240042 | Pengujian (skenario uji dan verifikasi hasil) | Belum ada commit; kontribusi berupa pengujian manual | Testing dan skenario gagal |
+
 
 ## 1. Project Overview
 
@@ -87,7 +87,7 @@ flowchart LR
 ├── client/                      # Angular
 │   └── src/app/
 │       ├── core/                # auth service, interceptor, guard, product service
-│       ├── features/            # auth/login, products/list, products/form
+│       ├── features/            # auth/login, products/list, form, detail
 │       └── shared/              # models, utils
 └── docs/screenshots/            # Bukti pengujian
 ```
@@ -272,6 +272,22 @@ Tiga prioritas:
 1. **Pengujian otomatis** untuk endpoint utama dan alur login.
 2. **Penyempurnaan fitur:** pagination, pencarian, dan manajemen pengguna.
 3. **Penguatan keamanan dan kesiapan deployment:** penyimpanan token, konfigurasi per environment, dan dokumentasi.
+
+## 11. Exit Ticket (Hands-on Pertemuan 11)
+
+Exit ticket individu: **Nur Rizqi Tegar Wibawa (1003240021)**
+
+**1. Satu bug frontend yang ditemukan dan cara memperbaikinya**
+
+Saat menjalankan `ng build`, proses gagal dengan error `TS2554: Expected 0 arguments, but got 1` pada pemanggilan `.pipe(finalize(...))` di `ProductFormComponent`. Dua error lain (`TS2349` dan `TS7006`) hanya akibat turunannya. Penyebabnya adalah variabel `request$` yang diisi dengan operator ternary: mode edit memanggil `update()` yang mengembalikan `Observable<void>` (PUT dibalas 204 tanpa isi), sedangkan mode tambah memanggil `create()` yang mengembalikan `Observable<Product>`. TypeScript menyimpulkannya sebagai tipe gabungan, dan tipe itu tidak bisa dipanggil `.pipe()` atau `.subscribe()` dengan benar. Perbaikannya dengan memberi tipe eksplisit `Observable<unknown>` pada `request$`, karena form hanya perlu tahu bahwa permintaan selesai atau gagal, bukan isi balasannya. Setelah itu build berhasil.
+
+**2. Satu keputusan UI/UX dan alasannya**
+
+Tombol **Hapus** hanya ditampilkan untuk pengguna dengan role Admin, dan penghapusan selalu meminta konfirmasi lebih dulu. Alasannya: User biasa tidak punya hak menghapus, sehingga tombol yang pasti ditolak server (403) hanya membingungkan, dan konfirmasi mencegah data hilang karena salah klik. Aturan akses tetap ditegakkan di backend (`[Authorize(Roles = "Admin")]`), karena menyembunyikan tombol hanya soal kenyamanan dan tidak melindungi API dari request langsung. Hal ini dibuktikan dengan menjalankan DELETE memakai token User lewat curl, dengan hasil 403 (lihat `T5_01_auth_curl_test.png`).
+
+**3. Satu risiko integrasi yang perlu diselesaikan sebelum UAS**
+
+Token JWT saat ini disimpan di `localStorage`, sehingga bisa dibaca oleh skrip berbahaya bila terjadi celah XSS. Rencananya, sebelum UAS penyimpanan token dievaluasi ulang dengan cookie `HttpOnly` beserta refresh token. Risiko pendukungnya: belum ada pengujian otomatis, sehingga perubahan pada satu bagian (misalnya validasi di frontend yang harus selaras dengan DTO backend) baru ketahuan salah lewat uji manual.
 
 ## Catatan Keamanan Repository
 
