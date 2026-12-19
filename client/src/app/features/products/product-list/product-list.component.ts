@@ -25,6 +25,12 @@ export class ProductListComponent implements OnInit {
   });
 
   ngOnInit() {
+    // Pesan sukses dari halaman form (tambah/ubah), ditampilkan sekali
+    const flash = history.state?.notice as string | undefined;
+    if (flash) {
+      this.notice.set(flash);
+      history.replaceState({ ...history.state, notice: undefined }, '');
+    }
     this.load();
   }
 

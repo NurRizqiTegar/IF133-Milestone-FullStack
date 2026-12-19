@@ -47,6 +47,7 @@
               }
             </td>
             <td class="text-end">
+              <a class="btn btn-sm btn-info me-1" [routerLink]="['/products', p.id]">Detail</a>
               @if (auth.isLoggedIn()) {
                 <a class="btn btn-sm btn-warning me-1" [routerLink]="['/products', p.id, 'edit']">Edit</a>
               }

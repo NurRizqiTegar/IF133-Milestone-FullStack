@@ -15,43 +15,44 @@
         @if (loading()) {
           <div class="text-center py-4"><div class="spinner-border" role="status"></div></div>
         } @else {
-          <form #f="ngForm" (ngSubmit)="f.valid && save()" novalidate>
+          <form [formGroup]="form" (ngSubmit)="save()" novalidate>
             <div class="mb-3">
               <label class="form-label" for="code">Kode</label>
-              <input id="code" name="code" class="form-control" [(ngModel)]="model.code"
-                     required maxlength="20" #code="ngModel"
-                     [class.is-invalid]="code.invalid && f.submitted" />
-              <div class="invalid-feedback">Kode wajib diisi, maksimal 20 karakter.</div>
+              <input id="code" class="form-control" formControlName="code"
+                     [class.is-invalid]="invalid('code')" />
+              <div class="invalid-feedback">
+                @if (form.controls.code.hasError('required')) { Kode wajib diisi. }
+                @if (form.controls.code.hasError('maxlength')) { Kode maksimal 20 karakter. }
+              </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label" for="name">Nama</label>
-              <input id="name" name="name" class="form-control" [(ngModel)]="model.name"
-                     required maxlength="100" #name="ngModel"
-                     [class.is-invalid]="name.invalid && f.submitted" />
-              <div class="invalid-feedback">Nama wajib diisi, maksimal 100 karakter.</div>
+              <input id="name" class="form-control" formControlName="name"
+                     [class.is-invalid]="invalid('name')" />
+              <div class="invalid-feedback">
+                @if (form.controls.name.hasError('required')) { Nama wajib diisi. }
+                @if (form.controls.name.hasError('maxlength')) { Nama maksimal 100 karakter. }
+              </div>
             </div>
 
             <div class="row">
               <div class="col-md-6 mb-3">
                 <label class="form-label" for="price">Harga</label>
-                <input id="price" name="price" type="number" class="form-control"
-                       [(ngModel)]="model.price" required min="0.01" #price="ngModel"
-                       [class.is-invalid]="price.invalid && f.submitted" />
+                <input id="price" type="number" class="form-control" formControlName="price"
+                       [class.is-invalid]="invalid('price')" />
                 <div class="invalid-feedback">Harga harus lebih besar dari 0.</div>
               </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label" for="stock">Stok</label>
-                <input id="stock" name="stock" type="number" class="form-control"
-                       [(ngModel)]="model.stock" required min="0" #stock="ngModel"
-                       [class.is-invalid]="stock.invalid && f.submitted" />
+                <input id="stock" type="number" class="form-control" formControlName="stock"
+                       [class.is-invalid]="invalid('stock')" />
                 <div class="invalid-feedback">Stok tidak boleh negatif.</div>
               </div>
             </div>
 
             <div class="form-check mb-4">
-              <input id="isActive" name="isActive" type="checkbox" class="form-check-input"
-                     [(ngModel)]="model.isActive" />
+              <input id="isActive" type="checkbox" class="form-check-input" formControlName="isActive" />
               <label class="form-check-label" for="isActive">Produk aktif</label>
             </div>
 

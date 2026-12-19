@@ -1,0 +1,37 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3">Detail Produk</h2>
+
+        @if (loading()) {
+          <div class="text-center py-4"><div class="spinner-border" role="status"></div></div>
+        } @else if (error()) {
+          <div class="alert alert-danger" role="alert">{{ error() }}</div>
+        } @else if (product(); as p) {
+          <dl class="row mb-4">
+            <dt class="col-sm-4">Kode</dt><dd class="col-sm-8">{{ p.code }}</dd>
+            <dt class="col-sm-4">Nama</dt><dd class="col-sm-8">{{ p.name }}</dd>
+            <dt class="col-sm-4">Harga</dt><dd class="col-sm-8">{{ formatPrice(p.price) }}</dd>
+            <dt class="col-sm-4">Stok</dt><dd class="col-sm-8">{{ p.stock }}</dd>
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">
+              @if (p.isActive) {
+                <span class="badge text-bg-success">Aktif</span>
+              } @else {
+                <span class="badge text-bg-secondary">Nonaktif</span>
+              }
+            </dd>
+          </dl>
+        }
+
+        <div class="d-flex gap-2">
+          @if (product() && auth.isLoggedIn()) {
+            <a class="btn btn-warning" [routerLink]="['/products', product()!.id, 'edit']">Edit</a>
+          }
+          <a class="btn btn-outline-secondary" routerLink="/products">Kembali</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
