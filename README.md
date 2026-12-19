@@ -38,6 +38,8 @@ Dibuat untuk **Tugas 5 - Presentasi Milestone Integrasi Full-Stack**, mata kulia
 - Daftar produk dari database (publik)
 - Login dengan token JWT dan logout
 - Tambah dan ubah produk (harus login)
+- Halaman detail produk dan form reactive dengan validasi per field
+- Pesan sukses (tambah, ubah, hapus) serta state loading, kosong, dan error
 - Hapus produk (hanya Admin)
 - Validasi input di frontend dan backend
 - Penanganan error yang konsisten (ProblemDetails) tanpa membocorkan detail internal
@@ -221,6 +223,9 @@ Error `500` hanya mengembalikan pesan umum dan `traceId`; detail exception dicat
 | Hapus produk sebagai Admin | `204`, produk hilang | Lulus |
 | Hapus produk sebagai User | Tombol Hapus tidak tampil; API membalas `403` | Lulus |
 | Akses halaman terproteksi tanpa login | Dialihkan ke halaman login | Lulus |
+| Pesan sukses setelah tambah dan ubah | Kotak hijau tampil sekali, hilang setelah refresh | Lulus |
+| Halaman detail produk | Data produk tampil; id tidak ada menampilkan pesan error | Lulus |
+| Backend dimatikan lalu refresh daftar | Pesan koneksi gagal tampil di UI | Lulus |
 | `POST` tanpa token | `401` | Lulus |
 | CORS preflight dari `localhost:4200` | `204` dengan `Access-Control-Allow-Origin` | Lulus |
 | Build backend dan frontend | Berhasil | Lulus |
@@ -244,6 +249,10 @@ Bukti pengujian (screenshot) ada di [`docs/screenshots/`](docs/screenshots/):
 | `T5_12_db_setelah_crud.png` | Data di database setelah CRUD |
 | `T5_13_build_backend.png` | Build backend berhasil |
 | `T5_14_build_frontend.png` | Build frontend berhasil |
+| `T5_15_ui_success_create.png` | Pesan sukses setelah tambah produk |
+| `T5_16_ui_success_update.png` | Pesan sukses setelah ubah produk |
+| `T5_17_ui_detail.png` | Halaman detail produk |
+| `T5_18_ui_error_backend_mati.png` | Pesan error saat backend mati |
 
 ## 9. Known Issues
 
@@ -251,7 +260,7 @@ Bukti pengujian (screenshot) ada di [`docs/screenshots/`](docs/screenshots/):
 |---|---|---|---|
 | Belum ada automated test (unit/integration) | Sedang | Regresi hanya terdeteksi lewat uji manual | Tambah test API dan komponen |
 | Token disimpan di `localStorage` | Sedang | Rentan bila terjadi XSS | Pertimbangkan cookie `HttpOnly` dan refresh token |
-| Bundle awal 543 kB melebihi budget 500 kB | Rendah | Hanya warning pada build; ukuran CSS Bootstrap | Impor Bootstrap secara selektif |
+| Bundle awal 554 kB melebihi budget 500 kB | Rendah | Hanya warning pada build; ukuran CSS Bootstrap | Impor Bootstrap secara selektif |
 | Daftar produk tanpa pagination dan pencarian | Rendah | Kurang nyaman bila data banyak | Tambah paginasi dan filter |
 | Akun demo dibuat otomatis oleh seeder | Rendah | Hanya untuk pengembangan | Nonaktifkan seeder di production |
 | CORS hanya `localhost:4200` | Rendah | Perlu diubah saat deployment | Atur origin lewat konfigurasi environment |
