@@ -135,6 +135,8 @@ cd api
 # 1. Atur key JWT (sekali saja, disimpan di user-secrets, TIDAK masuk repo)
 dotnet user-secrets init
 dotnet user-secrets set "Jwt:Key" "$(openssl rand -base64 48)"
+dotnet user-secrets set "Seed:AdminPassword" "<password-admin-min-8-karakter>"
+dotnet user-secrets set "Seed:UserPassword" "<password-user-min-8-karakter>"
 
 # 2. Restore, build, jalankan
 dotnet restore
@@ -144,7 +146,7 @@ dotnet run
 
 - API berjalan di `http://localhost:5274`, Swagger di `http://localhost:5274/swagger` (hanya environment Development).
 - Saat start, aplikasi **menerapkan migration otomatis** dan mengisi data awal (5 produk contoh dan 2 akun demo). Tidak perlu menjalankan `dotnet ef database update`.
-- Kredensial demo ada di `api/Data/DbSeeder.cs` dan dapat diganti lewat konfigurasi `Seed:AdminPassword` dan `Seed:UserPassword`.
+- Password akun demo (`admin` dan `user`) **tidak disimpan di repository**; diatur sendiri lewat `Seed:AdminPassword` dan `Seed:UserPassword` (user-secrets). Aplikasi menolak start bila belum diatur.
 - Aplikasi menolak start bila `Jwt:Key` belum diatur (minimal 32 karakter).
 - Connection string: `api/appsettings.json` (`ConnectionStrings:DefaultConnection`).
 
