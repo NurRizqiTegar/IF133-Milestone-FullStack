@@ -6,17 +6,26 @@ namespace UTS_IF133_1003240021.Data;
 
 public static class DbSeeder
 {
+    private static string Required(IConfiguration config, string key)
+    {
+        var value = config[key];
+        if (string.IsNullOrWhiteSpace(value) || value.Length < 8)
+            throw new InvalidOperationException(
+                $"{key} belum diatur (minimal 8 karakter). Jalankan: dotnet user-secrets set \"{key}\" \"<password>\"");
+        return value;
+    }
+
     public static async Task SeedAsync(
         AppDbContext db, IPasswordHasher<AppUser> hasher, IConfiguration config)
     {
         if (!await db.Users.AnyAsync())
         {
-            // Kredensial demo saja. Dapat diganti lewat konfigurasi Seed:AdminPassword / Seed:UserPassword
+            // Password akun demo wajib diatur lewat konfigurasi (user-secrets), tidak disimpan di repository
             var admin = new AppUser { Username = "admin", Role = "Admin" };
-            admin.PasswordHash = hasher.HashPassword(admin, config["Seed:AdminPassword"] ?? "Admin#12345");
+            admin.PasswordHash = hasher.HashPassword(admin, Required(config, "Seed:AdminPassword"));
 
             var user = new AppUser { Username = "user", Role = "User" };
-            user.PasswordHash = hasher.HashPassword(user, config["Seed:UserPassword"] ?? "User#12345");
+            user.PasswordHash = hasher.HashPassword(user, Required(config, "Seed:UserPassword"));
 
             db.Users.AddRange(admin, user);
         }
